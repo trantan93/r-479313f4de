@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đánh giá nhanh promotion Q4.2026 – SAN</title>
+<style>
+  :root {
+    --bg: #f3f2f1;
+    --ink: #201f1e;
+    --muted: #605e5c;
+    --line: #e1dfdd;
+    --white: #fff;
+    --accent: #0078d4;
+    --good: #107c10;
+    --good-bg: #dff6dd;
+    --bad: #a4262c;
+    --bad-bg: #fde7e9;
+    --flat: #605e5c;
+    --flat-bg: #edebe9;
+    --card: 8px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 "Segoe UI", "Noto Sans", "Liberation Sans", system-ui, sans-serif;
+  }
+  header.app {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 16px 12px;
+  }
+  header.app h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+  .meta, .src, figcaption, .note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .meta { margin: 0; }
+  nav.jump {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav.jump a {
+    flex: 0 0 auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  nav.jump a:focus, nav.jump a:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+  main { padding: 16px 16px 24px; max-width: 720px; margin: 0 auto; }
+  section {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--card);
+    padding: 16px;
+    margin: 0 0 16px;
+  }
+  section h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.3;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    margin: 16px 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  p { margin: 0 0 8px; }
+  p:last-child { margin-bottom: 0; }
+  .kpis {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .kpi {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 10px 10px 8px;
+    min-height: 72px;
+  }
+  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 650; }
+  .kpi .val { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .kpi .sub { font-size: 12px; margin-top: 2px; }
+  .up { color: var(--good); }
+  .down { color: var(--bad); }
+  .same { color: var(--flat); }
+  .pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+  .pill.up { color: var(--good); background: var(--good-bg); }
+  .pill.down { color: var(--bad); background: var(--bad-bg); }
+  .pill.same { color: var(--flat); background: var(--flat-bg); }
+  .bars { margin: 8px 0 4px; }
+  .bar-row { display: grid; grid-template-columns: 108px 1fr minmax(64px,auto); gap: 8px; align-items: center; margin: 6px 0; font-size: 13px; }
+  .bar-row .name { color: var(--ink); line-height: 1.25; }
+  .track { height: 10px; background: var(--line); border-radius: 1px; overflow: hidden; }
+  .fill { height: 100%; background: var(--ink); }
+  .fill.alt { background: var(--accent); }
+  .bar-row .num { text-align: right; font-variant-numeric: tabular-nums; }
+  ul.eval { margin: 0; padding: 0 0 0 18px; }
+  ul.eval li { margin: 0 0 6px; }
+  a { color: var(--accent); }
+  .budget { font-variant-numeric: tabular-nums; }
+  footer.page {
+    padding: 8px 16px 80px;
+    max-width: 720px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #log-btn {
+    position: fixed;
+    right: 8px;
+    bottom: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 4px;
+    font: 600 12px/1 "Segoe UI", "Noto Sans", sans-serif;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    z-index: 6;
+  }
+  #log-panel {
+    display: none;
+    position: fixed;
+    left: 12px; right: 12px; bottom: 64px;
+    max-height: 50vh;
+    overflow: auto;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px;
+    z-index: 6;
+  }
+  #log-panel.open { display: block; }
+  #log-panel textarea { width: 100%; min-height: 64px; margin: 8px 0; font: 13px/1.4 inherit; }
+  #log-panel button { min-height: 44px; margin-right: 8px; padding: 0 12px; }
+  @media (min-width: 640px) {
+    .kpis { grid-template-columns: repeat(5, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="app">
+  <h1>Đánh giá nhanh promotion Q4.2026 đã triển khai</h1>
+  <p class="meta">Số liệu bán hàng lấy từ Augges (AA_Augges), truy vấn 16:00 02/12/2026 (giờ VN). Traffic lấy từ Palexy. Doanh thu = tiền hàng sau giảm trên dòng, loại hóa đơn có giá trị thuần ≤ 0đ. UPT và USP không tính quà tặng 0đ.</p>
+</header>
+<nav class="jump" aria-label="Mục">
+  <a href="#chi-so" data-log="nav-chi-so">Cách đọc chỉ số</a>
+  <a href="#wd" data-log="nav-wd">Women's Day</a>
+  <a href="#bf" data-log="nav-bf">Black Friday</a>
+  <a href="#thu-cu" data-log="nav-thu-cu">Thu cũ đổi mới</a>
+  <a href="#dam-chay" data-log="nav-dam-chay">Dặm chạy</a>
+  <a href="#kkm" data-log="nav-kkm">King Kong Mart</a>
+</nav>
+<main>
+<section id="chi-so">
+  <h2>Cách đọc chỉ số</h2>
+  <ul class="eval">
+    <li><strong>CR</strong> (Conversion Rate) = số hóa đơn / traffic.</li>
+    <li><strong>ATV</strong> (Average Transaction Value) = doanh thu / số hóa đơn.</li>
+    <li><strong>UPT</strong> (Units Per Transaction) = số sản phẩm bán / số hóa đơn.</li>
+    <li><strong>USP</strong> (Unit Selling Price) = doanh thu / số sản phẩm bán.</li>
+    <li><strong>Markdown</strong> = tiền giảm trên dòng hàng / thành tiền trước giảm.</li>
+  </ul>
+</section>
+
+<section id="wd">
+  <h2>1. Women's Day 14–25/10/2026</h2>
+  <h3>Tổng quan</h3>
+  <p>GWP – hóa đơn từ 4.000.000đ tặng áo GFX, hóa đơn từ 5.000.000đ tặng 1 đôi Taekwondo. Thời gian: 14–25/10/2026 (14 ngày). Phạm vi đề xuất: tất cả cửa hàng. Số liệu dưới đây: 18 cửa hàng adidas franchise. Base request: <a href="https://request.base.vn/requests?request=2568489">2568489</a>.</p>
+  <h3>Ngân sách</h3>
+  <p class="budget">Tổng ngân sách MKT đã chi: 0đ.</p>
+  <h3>Chỉ số bán hàng</h3>
+  <p class="note">18 cửa hàng, so với 02–13/10/2026.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="label">CR</div><div class="val">9,8%</div><div class="sub same">kỳ trước 9,8%</div></div>
+    <div class="kpi"><div class="label">ATV</div><div class="val">2.516.169đ</div><div class="sub"><span class="pill up">tăng 5,8%</span></div></div>
+    <div class="kpi"><div class="label">UPT</div><div class="val">1,65</div><div class="sub">kỳ trước 1,61</div></div>
+    <div class="kpi"><div class="label">USP</div><div class="val">1.523.973đ</div><div class="sub">&nbsp;</div></div>
+    <div class="kpi"><div class="label">Markdown</div><div class="val">2,7%</div><div class="sub">kỳ trước 2,5%</div></div>
+  </div>
+  <p style="margin-top:10px">Doanh thu: 6.771.010.000đ <span class="pill down">giảm 9,7%</span>. Số hóa đơn: 2.691 <span class="pill down">giảm 14,6%</span>. Traffic: 27.501 lượt (kỳ trước 32.080 lượt).</p>
+  <h3>So với kỳ trước</h3>
+  <div class="bars" aria-label="So sánh kỳ chương trình và kỳ trước">
+    <div class="bar-row"><span class="name">Doanh thu</span><div class="track"><div class="fill" style="width:90.3%"></div></div><span class="num">−9,7%</span></div>
+    <div class="bar-row"><span class="name">Số hóa đơn</span><div class="track"><div class="fill" style="width:85.4%"></div></div><span class="num">−14,6%</span></div>
+    <div class="bar-row"><span class="name">Traffic</span><div class="track"><div class="fill" style="width:85.7%"></div></div><span class="num">27.501 / 32.080</span></div>
+    <div class="bar-row"><span class="name">ATV</span><div class="track"><div class="fill alt" style="width:100%"></div></div><span class="num up">+5,8%</span></div>
+  </div>
+  <figcaption>Thanh so với kỳ trước 02–13/10; ATV tăng dù doanh thu và số hóa đơn giảm.</figcaption>
+  <h3>Đánh giá</h3>
+  <ul class="eval">
+    <li>151 hóa đơn 4.000.000đ – dưới 5.000.000đ và 367 hóa đơn từ 5.000.000đ, tổng 518 hóa đơn (19,2% số hóa đơn) phát sinh từ chương trình.</li>
+    <li>Doanh thu từ 518 hóa đơn này: 2.977.780.000đ, chiếm 44,0% doanh thu kỳ chương trình (6.771.010.000đ).</li>
+    <li>Số quà đã tặng: 281/480 (58%) Taekwondo; 119/119 (100%) GFX.</li>
+    <li>Chi tiết từng cửa hàng, ATV/UPT và cách tính: <a href="https://docs.google.com/spreadsheets/d/1dAOGgBUtFJ1DTzA68cGLRVNI6qutfGQrn-526k9T8cc/edit">sheet Women's Day</a>.</li>
+  </ul>
+  <div class="bars" style="margin-top:10px">
+    <div class="bar-row"><span class="name">Taekwondo</span><div class="track"><div class="fill" style="width:58%"></div></div><span class="num">281/480 (58%)</span></div>
+    <div class="bar-row"><span class="name">GFX</span><div class="track"><div class="fill alt" style="width:100%"></div></div><span class="num">119/119 (100%)</span></div>
+  </div>
+  <figcaption>Tỷ lệ quà đã tặng trên quỹ.</figcaption>
+</section>
+
+<section id="bf">
+  <h2>2. Black Friday 12–30/11/2026</h2>
+  <h3>Tổng quan</h3>
+  <p>Align hãng, PLC 50%. Thời gian: 12–30/11/2026 (19 ngày). Từ 23/11, phần lớn cửa hàng chuyển sang EOSS adidas franchise. Phạm vi: 18 cửa hàng adidas franchise, không gồm King Kong Mart Phú Quốc. Base request: <a href="https://request.base.vn/requests?request=2615269">2615269</a>, <a href="https://request.base.vn/requests?request=2619833">2619833</a>, <a href="https://request.base.vn/requests?request=2636495">2636495</a>.</p>
+  <h3>Ngân sách</h3>
+  <p class="budget">Tổng ngân sách MKT đã chi: 175.000.000đ (bản gốc ghi khoảng 180.000.000đ).</p>
+  <div class="bars" aria-label="Cơ cấu ngân sách">
+    <div class="bar-row"><span class="name">FB Engagement</span><div class="track"><div class="fill" style="width:17.1%"></div></div><span class="num">30.000.000đ</span></div>
+    <div class="bar-row"><span class="name">SMS Marketing</span><div class="track"><div class="fill" style="width:31.4%"></div></div><span class="num">55.000.000đ</span></div>
+    <div class="bar-row"><span class="name">FB Nha Trang</span><div class="track"><div class="fill" style="width:11.4%"></div></div><span class="num">20.000.000đ</span></div>
+    <div class="bar-row"><span class="name">Seeding KOL</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="num">70.000.000đ</span></div>
+  </div>
+  <figcaption>SMS 55.000.000đ (data 170.000 MBS). Tỷ lệ trên tổng 175.000.000đ.</figcaption>
+  <h3>Chỉ số bán hàng</h3>
+  <p class="note">18 cửa hàng, so với 24/10–11/11/2026.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="label">CR</div><div class="val">11,7%</div><div class="sub">kỳ trước 11,6%; MOSS 11,1%</div></div>
+    <div class="kpi"><div class="label">ATV</div><div class="val">2.061.937đ</div><div class="sub"><span class="pill down">giảm 14,9%</span></div></div>
+    <div class="kpi"><div class="label">UPT</div><div class="val">1,64</div><div class="sub">kỳ trước 1,62</div></div>
+    <div class="kpi"><div class="label">USP</div><div class="val">1.253.995đ</div><div class="sub">kỳ trước 1.497.292đ</div></div>
+    <div class="kpi"><div class="label">Markdown</div><div class="val">20,3%</div><div class="sub">kỳ trước 2,7%; MOSS 13,0%</div></div>
+  </div>
+  <p style="margin-top:10px">Doanh thu: 13.425.269.028đ <span class="pill up">tăng 28,7%</span>. Số hóa đơn: 6.511 (kỳ trước 4.304). File traffic chốt 01/12 ghi 6.504 hóa đơn. Traffic: 55.527 lượt <span class="pill up">tăng 50,2%</span>.</p>
+  <h3>Đánh giá</h3>
+  <p><strong>Traffic</strong></p>
+  <div class="bars">
+    <div class="bar-row"><span class="name">4 CH Nha Trang</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">28.501</span></div>
+    <div class="bar-row"><span class="name">14 CH ngoài NT</span><div class="track"><div class="fill alt" style="width:94.8%"></div></div><span class="num">27.026</span></div>
+  </div>
+  <ul class="eval">
+    <li>4 cửa hàng Nha Trang (Gold Coast, Lê Thánh Tôn, NTC, Vinpearl Harbour): 28.501 lượt, tăng 17,9% so với 19 ngày trước nhưng giảm 35,3% so với MOSS tháng 9, lý do đến từ mùa thấp điểm du lịch.</li>
+    <li>14 cửa hàng ngoài Nha Trang: 27.026 lượt, tăng 111,4% so với 19 ngày trước và cao hơn MOSS 68,2% theo trung bình/ngày, vượt cả mùa MOSS nhờ sale đồng bộ với hãng và nhu cầu Black Friday. Điểm sáng: Biên Hòa, Long An, Huế.</li>
+    <li>File traffic: <a href="https://docs.google.com/spreadsheets/d/1_QK58gJ69ir-Y-BY_VQYNjQiw45L6NU87xUZ4JDyX64/edit?gid=230085068#gid=230085068">SAN - Report Traffic Black Friday</a>.</li>
+  </ul>
+  <p>Booking KOL Nha Trang, ghi nhận 01/12/2026: 160.000 view TikTok và 58.000 view Fanpage Facebook. File view KOL: <a href="https://docs.google.com/spreadsheets/d/1VGjIFGFsGqxuBoO0N-85Xhy5NlZCc34pOdfcnnSEcCc/edit?gid=0#gid=0">tại đây</a>.</p>
+  <p><strong>Hiệu quả quảng cáo</strong></p>
+  <ul class="eval">
+    <li>Nha Trang: tốt về hiệu quả truyền thông nhận diện và khả năng tối ưu chi phí phân phối. Impression 2,47 triệu.</li>
+    <li>Hai chiến dịch Facebook (ngân sách 50.000.000đ, chưa gồm SMS và KOL) tạo ra 2,68 triệu lượt hiển thị và 43.700 lượt tương tác. Nha Trang nổi bật về hiệu suất phân phối; chiến dịch chung nổi bật về tỷ lệ tương tác (Engagement Rate 5,54%, tổng tương tác 10.317).</li>
+  </ul>
+</section>
+
+<section id="thu-cu">
+  <h2>3. Thu cũ đổi mới</h2>
+  <h3>Tổng quan</h3>
+  <p>Khách hàng đổi giày adidas cũ, nhận voucher giảm 20% footwear. Phạm vi triển khai: 5 cửa hàng (Phan Thiết, Pleiku, Sala Hồ Chí Minh, Tân An, Buôn Ma Thuột). Base request: <a href="https://request.base.vn/requests?request=2602415">2602415</a>.</p>
+  <h3>Ngân sách</h3>
+  <p class="budget">Tổng ngân sách MKT đã chi: quảng cáo 30.000.000đ, mục tiêu tiếp cận 5 cửa hàng trên.</p>
+  <h3>Chỉ số bán hàng</h3>
+  <p class="note">10 hóa đơn đã dùng voucher. Thông tin ghi nhận đến 01/12/2026; chương trình tiếp tục chạy đến hết năm 2026.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="label">CR</div><div class="val">—</div><div class="sub">không có traffic trong báo cáo</div></div>
+    <div class="kpi"><div class="label">ATV</div><div class="val">2.248.000đ</div></div>
+    <div class="kpi"><div class="label">UPT</div><div class="val">1,00</div></div>
+    <div class="kpi"><div class="label">USP</div><div class="val">2.248.000đ</div></div>
+    <div class="kpi"><div class="label">Markdown</div><div class="val">20,0%</div><div class="sub">đúng mức voucher 20%</div></div>
+  </div>
+  <p style="margin-top:10px">Doanh thu: 22.480.000đ. Số lượt đổi / số hóa đơn: 10. Giá trị voucher đã dùng: 5.620.000đ.</p>
+  <div class="bars" aria-label="Số lượt đổi theo cửa hàng">
+    <div class="bar-row"><span class="name">Pleiku</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="num">5</span></div>
+    <div class="bar-row"><span class="name">Buôn Ma Thuột</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="num">2</span></div>
+    <div class="bar-row"><span class="name">Tân An</span><div class="track"><div class="fill" style="width:40%"></div></div><span class="num">2</span></div>
+    <div class="bar-row"><span class="name">Sala HCM</span><div class="track"><div class="fill" style="width:20%"></div></div><span class="num">1</span></div>
+    <div class="bar-row"><span class="name">Phan Thiết</span><div class="track"><div class="fill" style="width:0"></div></div><span class="num">0</span></div>
+  </div>
+  <figcaption>10 lượt đổi: Pleiku 5, Buôn Ma Thuột 2, Tân An 2, Sala Hồ Chí Minh 1, Phan Thiết 0.</figcaption>
+  <h3>Đánh giá</h3>
+  <p>Hiệu quả quảng cáo: hiệu suất phân phối và chi phí tương tác khá tốt, hơn 1.000.000 lượt hiển thị và 70 conversation với khách hàng.</p>
+</section>
+
+<section id="dam-chay">
+  <h2>4. Tích lũy dặm chạy (Sala Challenge)</h2>
+  <h3>Tổng quan</h3>
+  <p>Chiến dịch tích lũy dặm chạy cho khách hàng adidas Running Sala; đủ điều kiện thì nhận quà và voucher mua sắm, triển khai 2 giai đoạn. Base request: <a href="https://request.base.vn/requests?request=2529729">2529729</a>.</p>
+  <h3>Ngân sách</h3>
+  <p class="note">Báo cáo không ghi ngân sách MKT của chương trình này.</p>
+  <h3>Chỉ số bán hàng</h3>
+  <p class="note">Báo cáo không có CR, ATV, UPT, USP, Markdown cho chương trình này.</p>
+  <h3>Đánh giá</h3>
+  <div class="bars">
+    <div class="bar-row"><span class="name">Tham gia</span><div class="track"><div class="fill" style="width:12%"></div></div><span class="num">24/200 (12%)</span></div>
+  </div>
+  <ul class="eval">
+    <li>24/200 khách hàng tham gia (12% so với quy mô dự kiến 200 người).</li>
+    <li>15 người nhận quà tặng ở mốc trên 60 km.</li>
+    <li>5 người nhận voucher mua hàng theo cơ chế chương trình.</li>
+    <li>Bảng xếp hạng: <a href="https://docs.google.com/spreadsheets/d/1i4ig2sxzOKixsA_oC7oiXPx5WbvYX3YP2L5mKCfmlmE/edit?gid=0#gid=0">tại đây</a>.</li>
+    <li>Recap hình ảnh: <a href="https://drive.google.com/drive/folders/1NPnl-rYTGCXcfFFHcDTrIFBREUaZPFl3">tại đây</a>.</li>
+  </ul>
+</section>
+
+<section id="kkm">
+  <h2>5. Opening pop-up King Kong Mart Phú Quốc</h2>
+  <h3>Tổng quan</h3>
+  <p>Chương trình khai trương, PLC 50%; hóa đơn từ 3.000.000đ tặng visor cap, hóa đơn từ 4.000.000đ tặng 1 đôi Taekwondo. Cửa hàng bắt đầu bán ngày 20/11/2026. Quà 0đ ghi nhận hết ngày 29/11/2026 (10 ngày GWP). CTKM PLC trên Augges: 14–30/11/2026. Base request: <a href="https://request.base.vn/requests?request=2613671">2613671</a>, <a href="https://request.base.vn/requests?request=2620292">2620292</a>.</p>
+  <h3>Ngân sách</h3>
+  <p class="budget">Tổng ngân sách MKT đã chi: quảng cáo 20.000.000đ, mục tiêu tiếp cận thị trường đặc khu Phú Quốc. Cửa hàng này không có trên Palexy nên chưa tính CR.</p>
+  <h3>Chỉ số bán hàng</h3>
+  <p class="note">20–29/11/2026 (10 ngày GWP, kho MK).</p>
+  <div class="kpis">
+    <div class="kpi"><div class="label">CR</div><div class="val">—</div><div class="sub">không có trên Palexy</div></div>
+    <div class="kpi"><div class="label">ATV</div><div class="val">1.930.694đ</div></div>
+    <div class="kpi"><div class="label">UPT</div><div class="val">1,66</div></div>
+    <div class="kpi"><div class="label">USP</div><div class="val">1.159.973đ</div></div>
+    <div class="kpi"><div class="label">Markdown</div><div class="val">25,5%</div></div>
+  </div>
+  <p style="margin-top:10px">Doanh thu: 863.020.000đ. Số hóa đơn: 447.</p>
+  <div class="bars" aria-label="Cơ cấu hóa đơn theo ngưỡng quà">
+    <div class="bar-row"><span class="name">3–dưới 4 triệu</span><div class="track"><div class="fill" style="width:8.1%"></div></div><span class="num">36 HĐ</span></div>
+    <div class="bar-row"><span class="name">Từ 4 triệu</span><div class="track"><div class="fill alt" style="width:12.1%"></div></div><span class="num">54 HĐ</span></div>
+  </div>
+  <figcaption>36 hóa đơn 3.000.000đ – dưới 4.000.000đ (121.660.000đ) và 54 hóa đơn từ 4.000.000đ (307.485.000đ), tổng 90 hóa đơn (20,1% số hóa đơn), doanh thu 429.145.000đ (49,7% doanh thu kỳ). Thanh so với 447 hóa đơn.</figcaption>
+  <p>Số quà 0đ đã tặng: 28 visor cap (JN6085/JN6086) và 35 đôi Taekwondo (JS1193/JS1194).</p>
+  <div class="bars">
+    <div class="bar-row"><span class="name">Visor cap</span><div class="track"><div class="fill" style="width:80%"></div></div><span class="num">28</span></div>
+    <div class="bar-row"><span class="name">Taekwondo</span><div class="track"><div class="fill alt" style="width:100%"></div></div><span class="num">35</span></div>
+  </div>
+  <p>Ngày 30/11 vẫn bán theo PLC, không phát sinh quà 0đ: thêm 37 hóa đơn, doanh thu 68.750.000đ (cả 20–30/11: 484 hóa đơn, 931.770.000đ).</p>
+  <h3>Đánh giá</h3>
+  <p>Chiến dịch mạnh về hiệu suất phân phối, độ phủ và chi phí tiếp cận.</p>
+  <ul class="eval">
+    <li>Reach: 968.860 người. Độ phủ tốt với ngân sách 20.000.000đ.</li>
+    <li>Impression: 2,2 triệu lượt. Khả năng phân phối tốt.</li>
+    <li>Frequency: 2,27 lần.</li>
+    <li>Chi phí tiếp cận 1.000 người: 20.643đ. Khá hiệu quả về ngân sách.</li>
+  </ul>
+</section>
+</main>
+<footer class="page">
+  Nguồn: Google Doc REPORT Q4.2026 - SAN. Không tự tính lại số; các thanh biểu đồ chỉ minh họa tỷ lệ đã ghi trong báo cáo.
+</footer>
+<button type="button" id="log-btn">Nhật ký</button>
+<div id="log-panel" hidden>
+  <p><strong>Nhật ký tương tác</strong></p>
+  <pre id="log-view" style="white-space:pre-wrap;font-size:12px;max-height:160px;overflow:auto"></pre>
+  <textarea id="log-note" placeholder="Ghi chú thêm (không bắt buộc)"></textarea>
+  <button type="button" id="log-copy">Sao chép và tải file</button>
+  <button type="button" id="log-close">Đóng</button>
+</div>
+<script>
+(function(){
+  var LOG_ENABLED = true;
+  var KEY = 'q4san-report-log';
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)||'[]'); } catch(e){ return []; } }
+  function save(rows){ localStorage.setItem(KEY, JSON.stringify(rows)); }
+  function log(id){
+    if(!LOG_ENABLED) return;
+    var rows = load();
+    rows.push({ t: new Date().toISOString(), id: id });
+    save(rows);
+  }
+  document.querySelectorAll('nav.jump a').forEach(function(a){
+    a.addEventListener('click', function(){ log(a.getAttribute('data-log')||a.getAttribute('href')); });
+  });
+  var sections = document.querySelectorAll('main section[id]');
+  if('IntersectionObserver' in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if(e.isIntersecting && e.intersectionRatio>=0.4 && !seen[e.target.id]){
+          seen[e.target.id]=1; log('scroll-'+e.target.id);
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+  var btn = document.getElementById('log-btn');
+  var panel = document.getElementById('log-panel');
+  function render(){ document.getElementById('log-view').textContent = JSON.stringify(load(), null, 2); }
+  btn.addEventListener('click', function(){
+    log('open-log');
+    panel.hidden = false;
+    panel.classList.add('open');
+    render();
+  });
+  document.getElementById('log-close').addEventListener('click', function(){
+    panel.classList.remove('open'); panel.hidden = true;
+  });
+  document.getElementById('log-copy').addEventListener('click', function(){
+    var payload = { logs: load(), note: document.getElementById('log-note').value||'', exported: new Date().toISOString() };
+    var text = JSON.stringify(payload, null, 2);
+    if(navigator.clipboard) navigator.clipboard.writeText(text).catch(function(){});
+    var blob = new Blob([text], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nhat-ky-q4-san.json';
+    a.click();
+  });
+  log('open-page');
+})();
+</script>
+</body>
+</html>
